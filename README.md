@@ -1,6 +1,6 @@
 # Traefik
 
-> Version: `v3.8.2` | Image: `ghcr.io/traefik/traefik:v3.8.2` | Upstream: https://github.com/traefik/traefik
+> Version: `v3.8.3` | Image: `ghcr.io/traefik/traefik:v3.8.3` | Upstream: https://github.com/traefik/traefik
 
 Distributed edge router and reverse proxy deployed across 7 homelab hosts from a shared base (`src/shared`) overlaid with per-node dynamic routing rules (`src/nodes/<node>`).
 
