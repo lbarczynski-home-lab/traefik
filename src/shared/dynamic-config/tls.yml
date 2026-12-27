@@ -1,4 +1,8 @@
 tls:
+  options:
+    http11-only:
+      alpnProtocols:
+        - "http/1.1"
   stores:
     default:
       defaultGeneratedCert:
