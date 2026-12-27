@@ -57,6 +57,21 @@ include:
 
   - component: $CI_SERVER_FQDN/home-lab/automations/docker-compose-service-deployment@v2.1.5
     inputs:
+      vm-hostname: networking.vm.xbhl.intranet
+      vm-ssh-username: $SSH_USER
+      vm-ssh-private-key: $SSH_PRIVATE_KEY
+      service-name: traefik:networking-vm
+      container-name: traefik
+      container-location: /opt/containers/traefik
+      source-files-path: "src/shared"
+      additional-files-path: "src/nodes/networking"
+      cloudflare-dns-entry-name: networking.proxy.intranet.xbhl.online
+      cloudflare-zone-id: $CLOUDFLARE_ZONE_ID
+      cloudflare-dns-api-token: $CLOUDFLARE_DNS_API_TOKEN
+      delete-existing-container-files: true
+
+  - component: $CI_SERVER_FQDN/home-lab/automations/docker-compose-service-deployment@v2.1.5
+    inputs:
       vm-hostname: cloud.vm.xbhl.intranet
       vm-ssh-username: $SSH_USER
       vm-ssh-private-key: $SSH_PRIVATE_KEY
@@ -136,6 +151,11 @@ deploy:traefik:infrastructure-vm:deploy-files:
 deploy:traefik:dns-vm:deploy-files:
   before_script:
     - !reference [.ssh-job-base:traefik:dns-vm, before_script]
+    - echo "VM_IP=$VM_IP" >> "$BUILD_ARTIFACTS_DIR/.env"
+
+deploy:traefik:networking-vm:deploy-files:
+  before_script:
+    - !reference [.ssh-job-base:traefik:networking-vm, before_script]
     - echo "VM_IP=$VM_IP" >> "$BUILD_ARTIFACTS_DIR/.env"
 
 deploy:traefik:cloud-vm:deploy-files:
